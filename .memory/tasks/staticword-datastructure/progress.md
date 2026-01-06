@@ -35,4 +35,4 @@
 | 8 | Cyclic Rotation | ✅ Done |
 | 9 | Conjugation | ✅ Done |
 | 10 | Sort by Low Bits | ✅ Done |
-| 11 | Edge Cases & Integration | ⬜ Pending |
+| 11 | Edge Cases & Integration | ✅ Done |
