@@ -2,5 +2,5 @@ using StaticWord
 using Test
 
 @testset "StaticWord.jl" begin
-    # Write your tests here.
+    include("test_constructors.jl")
 end
