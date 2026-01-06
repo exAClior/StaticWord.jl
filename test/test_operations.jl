@@ -88,6 +88,10 @@ end
     # conj(conj(w)) == w for unsigned
     w = SW{1,UInt8}(UInt8[1,2,3])
     @test conj(conj(w)) == w
+
+    # conj(conj(w)) == w for signed
+    w_signed = SW{1,Int8}(Int8[1,-2,3])
+    @test conj(conj(w_signed)) == w_signed
 end
 
 @testset "Sort Lowbits UInt8" begin

@@ -1,4 +1,5 @@
 using StaticWord: StaticWord as SW, bits_per_index, indices_per_chunk, max_degree
+using Test
 
 @testset "Type Parameters" begin
     @test bits_per_index(SW{1,UInt8}) == 8

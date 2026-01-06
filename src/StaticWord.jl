@@ -2,7 +2,6 @@ module StaticWord
 
 include("types.jl")
 include("utils.jl")
-include("constructors.jl")
 include("indexing.jl")
 include("comparison.jl")
 include("operations.jl")
