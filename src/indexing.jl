@@ -1,0 +1,39 @@
+# Indexing and length for StaticWord
+
+"""
+    Base.length(w::StaticWord) -> Int
+
+Return the number of indices (degree) in the StaticWord.
+"""
+@inline Base.length(w::StaticWord) = Int(w.degree)
+
+"""
+    Base.getindex(w::StaticWord{D,T}, i::Int) -> T
+
+Extract the i-th index from the StaticWord (1-based indexing).
+"""
+@inline function Base.getindex(w::StaticWord{D,T}, i::Int) where {D,T}
+    @boundscheck if i < 1 || i > Int(w.degree)
+        throw(BoundsError(w, i))
+    end
+    _extract_index(w, i)
+end
+
+"""
+    _extract_index(w::StaticWord{D,T}, i::Int) -> T
+
+Extract the i-th index from the packed words (no bounds checking).
+"""
+@inline function _extract_index(w::StaticWord{D,T}, i::Int) where {D,T}
+    bits = bits_per_index(StaticWord{D,T})
+    per_chunk = indices_per_chunk(StaticWord{D,T})
+    mask = (UInt64(1) << bits) - 1
+
+    # Which chunk and position within chunk
+    chunk_idx = (i - 1) ÷ per_chunk + 1
+    pos_in_chunk = (i - 1) % per_chunk
+
+    # Extract and convert back to T (handling signed types)
+    raw = (w.words[chunk_idx] >> (pos_in_chunk * bits)) & mask
+    reinterpret(T, unsigned(T)(raw))
+end
