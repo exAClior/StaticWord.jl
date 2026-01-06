@@ -5,4 +5,5 @@ using Test
     include("test_constructors.jl")
     include("test_indexing.jl")
     include("test_comparison.jl")
+    include("test_operations.jl")
 end
