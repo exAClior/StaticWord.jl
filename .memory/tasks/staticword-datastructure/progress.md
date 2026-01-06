@@ -25,7 +25,7 @@
 
 | Step | Description | Status |
 |------|-------------|--------|
-| 1 | Project Setup & Type Definition | ⬜ Pending |
+| 1 | Project Setup & Type Definition | ✅ Done |
 | 2 | Constructors | ⬜ Pending |
 | 3 | Indexing & Length | ⬜ Pending |
 | 4 | Iteration Protocol | ⬜ Pending |
