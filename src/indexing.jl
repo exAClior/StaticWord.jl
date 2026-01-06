@@ -37,3 +37,32 @@ Extract the i-th index from the packed words (no bounds checking).
     raw = (w.words[chunk_idx] >> (pos_in_chunk * bits)) & mask
     reinterpret(T, unsigned(T)(raw))
 end
+
+# Iteration protocol
+
+"""
+    Base.iterate(w::StaticWord)
+
+Start iteration over the indices in the StaticWord.
+"""
+@inline function Base.iterate(w::StaticWord)
+    w.degree == 0 && return nothing
+    (w[1], 2)
+end
+
+"""
+    Base.iterate(w::StaticWord, state)
+
+Continue iteration over the indices in the StaticWord.
+"""
+@inline function Base.iterate(w::StaticWord, state::Int)
+    state > Int(w.degree) && return nothing
+    (w[state], state + 1)
+end
+
+"""
+    Base.eltype(::Type{StaticWord{D,T}}) where {D,T}
+
+Return the element type of the StaticWord.
+"""
+@inline Base.eltype(::Type{StaticWord{D,T}}) where {D,T} = T

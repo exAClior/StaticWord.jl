@@ -27,7 +27,7 @@
 |------|-------------|--------|
 | 1 | Project Setup & Type Definition | ✅ Done |
 | 2 | Constructors | ✅ Done |
-| 3 | Indexing & Length | ⬜ Pending |
+| 3 | Indexing & Length | ✅ Done |
 | 4 | Iteration Protocol | ⬜ Pending |
 | 5 | Equality & Hashing | ⬜ Pending |
 | 6 | Lexicographic Comparison | ⬜ Pending |

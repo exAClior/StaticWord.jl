@@ -31,3 +31,31 @@ end
         @test w[i] == UInt8(i)
     end
 end
+
+@testset "Iteration" begin
+    v = UInt8[5, 10, 15, 20]
+    w = SW{1,UInt8}(v)
+    @test collect(w) == v
+    @test eltype(w) == UInt8
+end
+
+@testset "Iteration Empty" begin
+    w = SW{1,UInt8}()
+    @test collect(w) == UInt8[]
+    @test isempty(collect(w))
+end
+
+@testset "Iteration Signed" begin
+    v = Int8[-1, 0, 1, -128, 127]
+    w = SW{1,Int8}(v)
+    @test collect(w) == v
+end
+
+@testset "For Loop" begin
+    w = SW{1,UInt8}(UInt8[1,2,3])
+    result = UInt8[]
+    for x in w
+        push!(result, x)
+    end
+    @test result == UInt8[1,2,3]
+end
