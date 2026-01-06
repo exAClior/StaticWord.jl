@@ -29,7 +29,7 @@
 | 2 | Constructors | ✅ Done |
 | 3 | Indexing & Length | ✅ Done |
 | 4 | Iteration Protocol | ✅ Done |
-| 5 | Equality & Hashing | ⬜ Pending |
+| 5 | Equality & Hashing | ✅ Done |
 | 6 | Lexicographic Comparison | ⬜ Pending |
 | 7 | Concatenation | ⬜ Pending |
 | 8 | Cyclic Rotation | ⬜ Pending |

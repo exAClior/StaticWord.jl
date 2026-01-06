@@ -41,3 +41,42 @@ end
     push!(s, SW{1,UInt8}(UInt8[4,5,6]))
     @test length(s) == 2
 end
+
+@testset "Lexicographic Order" begin
+    w1 = SW{1,UInt8}(UInt8[1,2,3])
+    w2 = SW{1,UInt8}(UInt8[1,2,4])
+    w3 = SW{1,UInt8}(UInt8[1,3,3])
+    w4 = SW{1,UInt8}(UInt8[2,1,1])
+
+    @test w1 < w2  # [1,2,3] < [1,2,4]
+    @test w1 < w3  # [1,2,3] < [1,3,3]
+    @test w1 < w4  # [1,2,3] < [2,1,1]
+    @test !(w2 < w1)
+end
+
+@testset "Comparison Different Lengths" begin
+    w1 = SW{1,UInt8}(UInt8[1,2])
+    w2 = SW{1,UInt8}(UInt8[1,2,3])
+
+    @test w1 < w2  # Shorter is smaller (prefix)
+end
+
+@testset "Comparison Empty" begin
+    empty = SW{1,UInt8}()
+    w = SW{1,UInt8}(UInt8[1])
+
+    @test empty < w
+    @test !(empty < empty)
+end
+
+@testset "Sorting" begin
+    words = [
+        SW{1,UInt8}(UInt8[2,1]),
+        SW{1,UInt8}(UInt8[1,2]),
+        SW{1,UInt8}(UInt8[1,1]),
+    ]
+    sorted = sort(words)
+    @test sorted[1] == SW{1,UInt8}(UInt8[1,1])
+    @test sorted[2] == SW{1,UInt8}(UInt8[1,2])
+    @test sorted[3] == SW{1,UInt8}(UInt8[2,1])
+end
