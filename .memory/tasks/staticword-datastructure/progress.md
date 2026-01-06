@@ -31,7 +31,7 @@
 | 4 | Iteration Protocol | ✅ Done |
 | 5 | Equality & Hashing | ✅ Done |
 | 6 | Lexicographic Comparison | ✅ Done |
-| 7 | Concatenation | ⬜ Pending |
+| 7 | Concatenation | ✅ Done |
 | 8 | Cyclic Rotation | ⬜ Pending |
 | 9 | Conjugation | ⬜ Pending |
 | 10 | Sort by Low Bits | ⬜ Pending |

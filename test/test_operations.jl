@@ -32,3 +32,37 @@ end
 
     @test (a * b) * c == a * (b * c)
 end
+
+@testset "Rotate" begin
+    w = SW{1,UInt8}(UInt8[1,2,3,4])
+
+    @test collect(rotate(w, 1)) == UInt8[2,3,4,1]
+    @test collect(rotate(w, 2)) == UInt8[3,4,1,2]
+    @test collect(rotate(w, 3)) == UInt8[4,1,2,3]
+    @test collect(rotate(w, 4)) == UInt8[1,2,3,4]  # Full rotation
+end
+
+@testset "Rotate Negative" begin
+    w = SW{1,UInt8}(UInt8[1,2,3,4])
+
+    @test collect(rotate(w, -1)) == UInt8[4,1,2,3]
+    @test collect(rotate(w, -2)) == UInt8[3,4,1,2]
+end
+
+@testset "Rotate Overflow K" begin
+    w = SW{1,UInt8}(UInt8[1,2,3])
+
+    @test rotate(w, 5) == rotate(w, 2)   # 5 mod 3 = 2
+    @test rotate(w, -4) == rotate(w, -1) # -4 mod 3 = -1
+end
+
+@testset "Rotate Empty" begin
+    e = SW{1,UInt8}()
+    @test rotate(e, 5) == e
+end
+
+@testset "Rotate Single" begin
+    w = SW{1,UInt8}(UInt8[42])
+    @test rotate(w, 1) == w
+    @test rotate(w, -1) == w
+end
