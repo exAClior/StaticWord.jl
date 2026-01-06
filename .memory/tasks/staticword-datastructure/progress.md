@@ -33,6 +33,6 @@
 | 6 | Lexicographic Comparison | ✅ Done |
 | 7 | Concatenation | ✅ Done |
 | 8 | Cyclic Rotation | ✅ Done |
-| 9 | Conjugation | ⬜ Pending |
+| 9 | Conjugation | ✅ Done |
 | 10 | Sort by Low Bits | ⬜ Pending |
 | 11 | Edge Cases & Integration | ⬜ Pending |

@@ -89,3 +89,42 @@ end
     w = SW{1,UInt8}(UInt8[1,2,3])
     @test conj(conj(w)) == w
 end
+
+@testset "Sort Lowbits UInt8" begin
+    # For UInt8: low 2 bits (quarter of 8)
+    # 0b00001001 (9) has low bits 01
+    # 0b00000110 (6) has low bits 10
+    # 0b00001000 (8) has low bits 00
+    # 0b00000111 (7) has low bits 11
+    # Sorted by low 2 bits: 8 (00), 9 (01), 6 (10), 7 (11)
+
+    w = SW{1,UInt8}(UInt8[9, 6, 8, 7])
+    result = collect(sort_lowbits(w))
+    @test result == UInt8[8, 9, 6, 7]
+end
+
+@testset "Sort Lowbits Stability" begin
+    # Same low bits should preserve original order
+    # 4 = 0b100, 8 = 0b1000, 12 = 0b1100 all have low 2 bits = 00
+    w = SW{1,UInt8}(UInt8[4, 8, 12])
+    result = collect(sort_lowbits(w))
+    @test result == UInt8[4, 8, 12]  # Order preserved
+end
+
+@testset "Sort Lowbits UInt16" begin
+    # For UInt16: low 4 bits (quarter of 16)
+    w = SW{1,UInt16}(UInt16[0x0021, 0x0010, 0x0032])
+    # low 4 bits: 1, 0, 2
+    result = collect(sort_lowbits(w))
+    @test result == UInt16[0x0010, 0x0021, 0x0032]
+end
+
+@testset "Sort Lowbits Empty" begin
+    e = SW{1,UInt8}()
+    @test sort_lowbits(e) == e
+end
+
+@testset "Sort Lowbits Single" begin
+    w = SW{1,UInt8}(UInt8[42])
+    @test sort_lowbits(w) == w
+end
