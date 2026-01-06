@@ -32,7 +32,7 @@
 | 5 | Equality & Hashing | ✅ Done |
 | 6 | Lexicographic Comparison | ✅ Done |
 | 7 | Concatenation | ✅ Done |
-| 8 | Cyclic Rotation | ⬜ Pending |
+| 8 | Cyclic Rotation | ✅ Done |
 | 9 | Conjugation | ⬜ Pending |
 | 10 | Sort by Low Bits | ⬜ Pending |
 | 11 | Edge Cases & Integration | ⬜ Pending |

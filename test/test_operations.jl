@@ -66,3 +66,26 @@ end
     @test rotate(w, 1) == w
     @test rotate(w, -1) == w
 end
+
+@testset "Conj Unsigned" begin
+    w = SW{1,UInt8}(UInt8[1,2,3,4])
+    @test collect(conj(w)) == UInt8[4,3,2,1]
+end
+
+@testset "Conj Signed" begin
+    w = SW{1,Int8}(Int8[1,2,3])
+    @test collect(conj(w)) == Int8[-3,-2,-1]
+end
+
+@testset "Conj Empty" begin
+    e_unsigned = SW{1,UInt8}()
+    e_signed = SW{1,Int8}()
+    @test conj(e_unsigned) == e_unsigned
+    @test conj(e_signed) == e_signed
+end
+
+@testset "Conj Involution" begin
+    # conj(conj(w)) == w for unsigned
+    w = SW{1,UInt8}(UInt8[1,2,3])
+    @test conj(conj(w)) == w
+end
